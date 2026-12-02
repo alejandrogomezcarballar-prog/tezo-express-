@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050811">
+    <title>Tianguis web tezo-Express | DyA ❤️ • Comercios Locales de los Barrios de Tezoyuca</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        fondo: '#050811',
+                        panel: '#0a101f'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #050811;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.14) 0%, transparent 38%),
+                radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.12) 0%, transparent 40%);
+            color: #f8fafc;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- =========================================================================
+         ENCABEZADO EXCLUSIVO: BARRIOS Y COMERCIOS LOCALES DE TEZOYUCA • DyA ❤️
+         ========================================================================= -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#050811]/90 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div id="contenedor-logo-dya" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-400/40 flex flex-col items-center justify-center shadow-lg overflow-hidden shrink-0">
+                    <span class="text-xs font-extrabold tracking-tight text-white leading-none">DyA</span>
+                    <span class="text-xs leading-none mt-0.5">❤️</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 id="titulo-portal-header" class="text-sm sm:text-base font-extrabold tracking-tight text-white">
+                            TIANGUIS WEB TEZO-EXPRESS
+                        </h1>
+                        <span id="badge-barrio-header" class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                            TODOS LOS BARRIOS
+                        </span>
+                    </div>
+                    <p id="subtitulo-barrio-header" class="text-[11px] sm:text-xs text-slate-300">
+                        Comercios locales de los barrios de Tezoyuca • Alejandro Gómez Carballar • WhatsApp 844 146 4515
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="copiarEnlacePortal()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 transition">
+                    🔗 Copiar Link
+                </button>
+                <a href="#alta-comercio-barrio" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                    + Sumar Local ($50/mes)
+                </a>
+                <a href="https://wa.me/528441464515?text=Hola%20Alejandro%20y%20Agente%20Dalia%20(Tezo-Express%20Tezoyuca%20%E2%80%A2%20DyA),%20quiero%20informacion%20de%20comercios%20o%20cita%20previa"
+                   target="_blank" rel="noopener noreferrer"
+                   class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white transition">
+                    📲 WhatsApp Directo
+                </a>
+            </div>
+        </div>
+
+        <!-- Selector de Barrio de Tezoyuca -->
+        <div class="max-w-6xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
+            <span class="text-slate-400 shrink-0 font-semibold">Barrios de Tezoyuca:</span>
+            <button type="button" data-barrio="Todos" onclick="filtrarPorBarrio('Todos')" class="btn-barrio px-3 py-1 rounded-full font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 shrink-0">
+                🏘️ Todos los Barrios
+            </button>
+            <button type="button" data-barrio="Tezoyuca Centro" onclick="filtrarPorBarrio('Tezoyuca Centro')" class="btn-barrio px-3 py-1 rounded-full font-semibold bg-slate-900 text-slate-300 border border-white/10 shrink-0">
+                📍 Tezoyuca Centro
+            </button>
+            <button type="button" data-barrio="Barrio de la Concepción" onclick="filtrarPorBarrio('Barrio de la Concepción')" class="btn-barrio px-3 py-1 rounded-full font-semibold bg-slate-900 text-slate-300 border border-white/10 shrink-0">
+                📍 La Concepción
+            </button>
+            <button type="button" data-barrio="Barrio de Santiago" onclick="filtrarPorBarrio('Barrio de Santiago')" class="btn-barrio px-3 py-1 rounded-full font-semibold bg-slate-900 text-slate-300 border border-white/10 shrink-0">
+                📍 Santiago
+            </button>
+            <button type="button" data-barrio="Barrio de la Resurrección" onclick="filtrarPorBarrio('Barrio de la Resurrección')" class="btn-barrio px-3 py-1 rounded-full font-semibold bg-slate-900 text-slate-300 border border-white/10 shrink-0">
+                📍 La Resurrección
+            </button>
+            <button type="button" data-barrio="Ejido / Fraccionamientos Tezoyuca" onclick="filtrarPorBarrio('Ejido / Fraccionamientos Tezoyuca')" class="btn-barrio px-3 py-1 rounded-full font-semibold bg-slate-900 text-slate-300 border border-white/10 shrink-0">
+                📍 Ejido / Fracc. Tezoyuca
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-8">
+
+        <!-- =========================================================================
+             1. BLOQUE 3D INTERACTIVO DE LOS BARRIOS DE TEZOYUCA (ADMIN CON PIN)
+             ========================================================================= -->
+        <section id="bloque-3d-tezoyuca" class="rounded-2xl border border-cyan-500/30 bg-[#060a13]/95 shadow-[0_20px_60px_rgba(0,0,0,0.65)] overflow-hidden">
+            <div id="banner-estado-3d" class="px-4 py-3 bg-cyan-950/60 border-b border-cyan-500/20 flex flex-wrap items-center justify-between gap-2 transition-colors duration-300">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="badge-modo-3d" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                        Comercios Locales Activos
+                    </span>
+                    <span id="texto-alerta-3d" class="text-xs sm:text-sm text-slate-200 font-medium">
+                        Revisa si el local de tu barrio está ABIERTO antes de salir • Sin vueltas de enbalde
+                    </span>
+                </div>
+                <button type="button" onclick="abrirEditorPrivado3D()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-cyan-300 border border-cyan-500/30 font-semibold transition">
+                    🔒 Admin DyA
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-7 relative min-h-[320px] sm:min-h-[390px] bg-gradient-to-b from-[#091224] via-[#060b16] to-[#04070e]">
+                    <canvas id="canvas-3d-barrios" class="w-full h-full block"></canvas>
+
+                    <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/85 border border-white/10 backdrop-blur-sm text-[11px] text-cyan-200 font-medium">
+                        Enfoque: <span id="etiqueta-zona-3d" class="font-bold text-white">Comercios y Estatus en Vivo</span>
+                    </div>
+
+                    <div class="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5 justify-center">
+                        <button type="button" onclick="enfocarZona3D('comercios')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-950/90 hover:bg-slate-900 text-emerald-200 border border-emerald-400/30 backdrop-blur-sm transition">
+                            🏪 Locales Abiertos
+                        </button>
+                        <button type="button" onclick="enfocarZona3D('reparto')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-950/90 hover:bg-slate-900 text-cyan-200 border border-cyan-400/30 backdrop-blur-sm transition">
+                            🛵 Pedidos y Viajes Locales
+                        </button>
+                        <button type="button" onclick="enfocarZona3D('vecinal')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-950/90 hover:bg-slate-900 text-amber-200 border border-amber-400/30 backdrop-blur-sm transition">
+                            🚨 Aviso Vecinal Tezoyuca
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 p-4 sm:p-5 flex flex-col justify-between gap-4 border-t lg:border-t-0 lg:border-l border-white/10 bg-[#080d18]">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div id="contenedor-agente-media" class="w-12 h-12 rounded-full overflow-hidden border-2 border-cyan-400/60 shrink-0 bg-slate-900 flex items-center justify-center">
+                                    <img id="agente-dalia-img" src="./agente-dalia.jpg" alt="" class="w-full h-full object-cover" />
+                                </div>
+                                <div>
+                                    <div id="etiqueta-agente-3d" class="text-[11px] uppercase tracking-wider text-cyan-300 font-bold">Agente Dalia • DyA ❤️</div>
+                                    <h2 id="titulo-bloque-3d" class="text-base sm:text-lg font-bold text-white leading-tight">
+                                        Barrios de Tezoyuca en Vivo
+                                    </h2>
+                                </div>
+                            </div>
+                            <button type="button" onclick="hablarAgenteDalia()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 shrink-0 transition">
+                                🔊 Voz
+                            </button>
+                        </div>
+
+                        <p id="desc-bloque-3d" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Directorio de comercios locales de los barrios de Tezoyuca. Consulta si están abiertos hoy, pide a domicilio o suma tu local como comercial web por $50 al mes.
+                        </p>
+
+                        <div id="contenedor-media-3d" class="rounded-xl overflow-hidden border border-white/10 bg-slate-950 aspect-video flex items-center justify-center"></div>
+                    </div>
+
+                    <div id="lista-enlaces-3d" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- Panel privado con PIN para Alejandro: Agente, Logo MP4, Video MP4 y demás -->
+            <div id="panel-admin-3d" class="hidden p-4 sm:p-5 bg-slate-950 border-t border-cyan-500/40 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-cyan-300">⚙️ Editor Raíz Exclusivo (Alejandro &amp; Dalia • DyA ❤️)</h3>
+                    <button type="button" onclick="document.getElementById('panel-admin-3d').classList.add('hidden')" class="text-xs text-slate-400 hover:text-white">Cerrar ✕</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Modo del Banner Superior</label>
+                        <select id="in-modo-3d" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+                            <option value="normal">🟢 Normal (Comercios Activos)</option>
+                            <option value="aviso">🟡 Aviso Vecinal Tezoyuca</option>
+                            <option value="emergencia">🚨 Aviso Urgente / SOS</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Nombre del Portal</label>
+                        <input id="in-portal-3d" type="text" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Logo (texto corto o archivo ./logo.png / ./logo.mp4)</label>
+                        <input id="in-logo-3d" type="text" placeholder="DyA ❤️ o ./logo-dya.mp4" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Nombre del Agente</label>
+                        <input id="in-agente-nombre-3d" type="text" placeholder="Agente Dalia • DyA ❤️" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Foto o Video MP4 del Agente</label>
+                        <input id="in-agente-media-3d" type="text" placeholder="./agente-dalia.jpg o ./agente.mp4" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Video Principal MP4 (ej. ./promo-tezoyuca.mp4)</label>
+                        <input id="in-video-3d" type="text" placeholder="./mi-video.mp4" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Texto del Banner Superior</label>
+                        <input id="in-alerta-3d" type="text" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-slate-400 mb-1">Título del Bloque</label>
+                        <input id="in-titulo-3d" type="text" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label class="block text-slate-400 mb-1">Guion de Voz del Agente (al pulsar 🔊 Voz)</label>
+                        <input id="in-voz-3d" type="text" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label class="block text-slate-400 mb-1">Descripción Principal</label>
+                        <textarea id="in-desc-3d" rows="2" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white"></textarea>
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label class="block text-slate-400 mb-1">Enlaces Rápidos (Título | URL | Etiqueta — uno por línea)</label>
+                        <textarea id="in-links-3d" rows="3" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <button type="button" onclick="aplicarCambiosLocales3D()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white transition">
+                        Guardar y Vista Previa
+                    </button>
+                    <button type="button" onclick="copiarCodigoRaiz3D()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                        📋 Copiar Bloque Raíz para GitHub
+                    </button>
+                    <button type="button" onclick="restablecerConfig3D()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+                        ↺ Restablecer Valores por Defecto
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             2. DIRECTORIO DE COMERCIOS LOCALES DE LOS BARRIOS DE TEZOYUCA
+             ========================================================================= -->
+        <section id="directorio-comercios-tezoyuca" class="space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                        Solo Barrios de Tezoyuca • Estatus en Vivo
+                    </span>
+                    <h2 id="titulo-directorio-barrio" class="text-xl sm:text-2xl font-extrabold text-white">
+                        Comercios Locales • Todos los Barrios de Tezoyuca
+                    </h2>
+                </div>
+                <span id="contador-locales-barrio" class="text-xs text-slate-300 font-semibold"></span>
+            </div>
+
+            <div id="grid-comercios-tezoyuca" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs"></div>
+        </section>
+
+        <!-- =========================================================================
+             3. ALTA DE COMERCIO DE BARRIO ($50/MES) + PEDIDOS/VIAJES EN TEZOYUCA
+             ========================================================================= -->
+        <section id="alta-comercio-barrio" class="px-4 sm:px-6 py-6 rounded-2xl border border-cyan-500/30 bg-gradient-to-b from-[#070d19] to-[#04070f] shadow-2xl space-y-6">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                    Comercial Web $50/mes • Barrios de Tezoyuca
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    Que los vecinos sepan si tu local de barrio está <span class="text-emerald-400">ABIERTO</span> y no vayan de enbalde
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Registra tu tienda, puesto, taller o negocio de Tezoyuca como un <strong>comercial de TV</strong> por <strong>$50 pesos mensuales</strong> y coordina entregas a domicilio o viajes locales con <strong>Tezo-Express</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/95 border border-emerald-500/30 space-y-3 text-xs">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm sm:text-base font-bold text-white">🏪 Registrar Comercio de Barrio ($50/mes)</h3>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">TEZOYUCA</span>
+                    </div>
+
+                    <input id="barrio-com-nombre" type="text" placeholder="Nombre de tu tienda, puesto o negocio"
+                           class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white" />
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <select id="barrio-com-zona" class="p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white">
+                            <option value="Tezoyuca Centro">Tezoyuca Centro</option>
+                            <option value="Barrio de la Concepción">Barrio de la Concepción</option>
+                            <option value="Barrio de Santiago">Barrio de Santiago</option>
+                            <option value="Barrio de la Resurrección">Barrio de la Resurrección</option>
+                            <option value="Ejido / Fraccionamientos Tezoyuca">Ejido / Fraccionamientos Tezoyuca</option>
+                        </select>
+
+                        <select id="barrio-com-estado" class="p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white">
+                            <option value="🟢 ABIERTO HOY">🟢 ABIERTO HOY</option>
+                            <option value="🔴 CERRADO POR HOY">🔴 CERRADO POR HOY</option>
+                            <option value="📅 BAJO CITA PREVIA">📅 BAJO CITA PREVIA</option>
+                        </select>
+                    </div>
+
+                    <input id="barrio-com-oferta" type="text" placeholder="Horario y qué vendes o qué servicio das"
+                           class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white" />
+
+                    <button type="button" onclick="enviarComercioBarrioWhatsApp()"
+                            class="w-full py-2.5 px-4 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                        📲 Enviar Datos del Local a WhatsApp (844 146 4515)
+                    </button>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/95 border border-cyan-500/30 space-y-3 text-xs flex flex-col justify-between">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm sm:text-base font-bold text-white">🛵 Pedidos a Domicilio y Viajes Locales</h3>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300">TEZO-EXPRESS</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">
+                            Pide la entrega de tu compra de barrio o solicita un viaje/mandado local en Tezoyuca con atención directa de Alejandro y Agente Dalia.
+                        </p>
+
+                        <select id="tezo-pedido-tipo" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white">
+                            <option value="📦 Entrega a domicilio de comercio local">📦 Entrega a domicilio de comercio local</option>
+                            <option value="🛵 Viaje / Traslado local en Tezoyuca">🛵 Viaje / Traslado local en Tezoyuca</option>
+                            <option value="🛒 App POS para tienda de barrio">🛒 App POS para tienda de barrio</option>
+                        </select>
+
+                        <input id="tezo-pedido-detalle" type="text" placeholder="Barrio de origen, destino o qué necesitas"
+                               class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white" />
+                    </div>
+
+                    <button type="button" onclick="enviarPedidoTezoyucaWhatsApp()"
+                            class="w-full py-2.5 px-4 rounded-xl font-bold bg-cyan-600 hover:bg-cyan-500 text-white transition">
+                        📲 Solicitar Pedido o Viaje en Tezoyuca →
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-white/10 py-6 px-4 text-center text-xs text-slate-400 space-y-1">
+        <div class="font-bold text-slate-200">Tianguis web tezo-Express • DyA ❤️ • Barrios de Tezoyuca</div>
+        <div>Alejandro Gómez Carballar • WhatsApp: <a href="https://wa.me/528441464515" class="text-cyan-400 underline">844 146 4515</a></div>
+    </footer>
+
+    <script type="module">
+        import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+
+        const PIN_ADMIN_DYA = "1202";
+        const STORAGE_KEY_3D = "tezo_express_bloque_3d_dya_v1";
+        let barrioActivo = "Todos";
+
+        const CONFIG_DEFECTO_3D = {
+            modo: "normal",
+            portalNombre: "TIANGUIS WEB TEZO-EXPRESS",
+            logoUrl: "DyA ❤️",
+            agenteNombre: "Agente Dalia • DyA ❤️",
+            agenteMediaUrl: "./agente-dalia.jpg",
+            vozTexto: "Hola, soy la Agente Dalia de Tianguis web tezo-Express. Aquí ves los comercios locales de los barrios de Tezoyuca para saber si están abiertos y no ir de enbalde.",
+            alertaTexto: "Revisa si el local de tu barrio está ABIERTO antes de salir • Sin vueltas de enbalde",
+            titulo: "Barrios de Tezoyuca en Vivo",
+            descripcion: "Directorio de comercios locales de los barrios de Tezoyuca. Consulta si están abiertos hoy, pide a domicilio o suma tu local como comercial web por $50 al mes.",
+            videoUrl: "",
+            enlaces: [
+                { titulo: "Ver Comercios de Barrio Abiertos Hoy", url: "#directorio-comercios-tezoyuca", tag: "LOCALES" },
+                { titulo: "Sumar mi Local por $50 Pesos/Mes", url: "#alta-comercio-barrio", tag: "$50/MES" },
+                { titulo: "Pedir Entrega o Viaje en Tezoyuca", url: "https://wa.me/528441464515?text=Hola%20Alejandro,%20necesito%20un%20pedido%20o%20viaje%20en%20Tezoyuca", tag: "TEZO-EXPRESS" }
+            ]
+        };
+
+        function cargarConfig3D() {
+            try {
+                const guardado = localStorage.getItem(STORAGE_KEY_3D);
+                if (!guardado) return structuredClone(CONFIG_DEFECTO_3D);
+                return { ...structuredClone(CONFIG_DEFECTO_3D), ...JSON.parse(guardado) };
+            } catch (_) {
+                return structuredClone(CONFIG_DEFECTO_3D);
+            }
+        }
+
+        function guardarConfig3D(cfg) {
+            try {
+                localStorage.setItem(STORAGE_KEY_3D, JSON.stringify(cfg));
+            } catch (_) {}
+        }
+
+        function esUrlMedia(valor = "") {
+            const v = valor.trim();
+            return v.startsWith("./") || v.startsWith("../") || v.startsWith("/") || v.startsWith("https://") || v.startsWith("http://") || v.startsWith("data:");
+        }
+
+        function esVideoMp4(valor = "") {
+            return /\.mp4($|\?)/i.test(valor.trim());
+        }
+
+        let BLOQUE_3D_ADMIN = cargarConfig3D();
+
+        const COMERCIOS_BARRIOS_TEZOYUCA = [
+            {
+                id: "loc-1",
+                barrio: "Tezoyuca Centro",
+                rubro: "Costales, Mega-sacos y Empaque",
+                nombre: "Costales y Mega-sacos DyA Tezoyuca",
+                estado: "🟢 ABIERTO HOY",
+                horario: "Cita previa • Entrega local",
+                descripcion: "Costales desde $1.30 y mega-sacos ($170.00). Atención directa en Tezoyuca.",
+                archivo: "./costal-rafia.jpg",
+                tipo: "imagen",
+                whatsapp: "Hola, quiero cotizar costales o mega-sacos en Tezoyuca Centro"
+            },
+            {
+                id: "loc-2",
+                barrio: "Barrio de la Concepción",
+                rubro: "Taller de Costura y Bolsas Ecológicas",
+                nombre: "Taller de Costura Pellón y Manta",
+                estado: "🟢 ABIERTO • CITA PREVIA",
+                horario: "Trabajo a la vista",
+                descripcion: "Bolsas ecológicas, maquila de costura y reparación textil para negocios del barrio.",
+                archivo: "./taller-costura.jpg",
+                tipo: "imagen",
+                whatsapp: "Hola, me interesa cotizar costura o bolsas en Barrio de la Concepción"
+            },
+            {
+                id: "loc-3",
+                barrio: "Barrio de Santiago",
+                rubro: "App POS y Punto de Venta para Tiendas",
+                nombre: "Tezo-Express POS & Reparto Local",
+                estado: "🟢 DISPONIBLE HOY",
+                horario: "Atención diaria en Tezoyuca",
+                descripcion: "Punto de venta para tiendas de barrio, pedidos a domicilio y traslados locales.",
+                archivo: "./app-pos.jpg",
+                tipo: "imagen",
+                whatsapp: "Hola, quiero informes de App POS o reparto en Barrio de Santiago"
+            },
+            {
+                id: "loc-4",
+                barrio: "Barrio de la Resurrección",
+                rubro: "Servicios a Domicilio bajo Cita Previa",
+                nombre: "Servicios en Casa a la Vista DyA",
+                estado: "🟢 ABIERTO • CITA PREVIA",
+                horario: "Con cita previa",
+                descripcion: "Lavadoras, carpintería, electricidad y mantenimiento a la vista sin llevar piezas.",
+                archivo: "./servicios-casa.jpg",
+                tipo: "imagen",
+                whatsapp: "Hola, quiero agendar cita a domicilio en Barrio de la Resurrección"
+            },
+            {
+                id: "loc-5",
+                barrio: "Ejido / Fraccionamientos Tezoyuca",
+                rubro: "Comercio de Barrio • Comercial $50/mes",
+                nombre: "Tu Local del Barrio en Vivo",
+                estado: "📺 ESPACIO DISPONIBLE $50/MES",
+                horario: "Avisa si estás ABIERTO hoy",
+                descripcion: "Lugar listo para un comercio de este barrio que quiera evitar que la gente vaya de enbalde.",
+                archivo: "./comercio-barrio.jpg",
+                tipo: "imagen",
+                whatsapp: "Hola, quiero registrar mi comercio de barrio en Tezoyuca por $50/mes"
+            }
+        ];
+
+        const FICHAS_ZONA_3D = {
+            comercios: {
+                label: "Comercios y Estatus en Vivo",
+                badge: "Barrios de Tezoyuca",
+                headline: "Consulta si el local está ABIERTO antes de ir",
+                detail: "Filtra por barrio arriba y evita vueltas de enbalde hacia locales cerrados.",
+                ctaTexto: "Ver Comercios del Barrio",
+                ctaUrl: "#directorio-comercios-tezoyuca"
+            },
+            reparto: {
+                label: "Pedidos y Viajes Locales",
+                badge: "Tezo-Express • DyA ❤️",
+                headline: "Pedidos a Domicilio y Viajes en Tezoyuca",
+                detail: "Coordina entregas de comercios locales y traslados directos por WhatsApp.",
+                ctaTexto: "Solicitar Pedido o Viaje",
+                ctaUrl: "#alta-comercio-barrio"
+            },
+            vecinal: {
+                label: "Aviso Vecinal Tezoyuca",
+                badge: "Comunidad Local",
+                headline: "Red de Comercios de los Barrios de Tezoyuca",
+                detail: "Apoyamos el consumo local y el aviso oportuno entre vecinos de cada barrio.",
+                ctaTexto: "Sumar mi Local ($50/mes)",
+                ctaUrl: "#alta-comercio-barrio"
+            }
+        };
+
+        let zonaActiva3D = "comercios";
+
+        function svgRespaldoDyA(texto = "DyA ❤️ Tezoyuca") {
+            return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="100%" height="100%" fill="%2309152b"/><text x="50%" y="52%" fill="%2322d3ee" font-family="sans-serif" font-weight="bold" font-size="20" dominant-baseline="middle" text-anchor="middle">${encodeURIComponent(texto)}</text></svg>`;
+        }
+
+        function renderizarLogoPortal() {
+            const cont = document.getElementById("contenedor-logo-dya");
+            const h1 = document.getElementById("titulo-portal-header");
+            if (h1 && BLOQUE_3D_ADMIN.portalNombre) {
+                h1.textContent = BLOQUE_3D_ADMIN.portalNombre;
+            }
+            if (!cont) return;
+
+            const logoVal = (BLOQUE_3D_ADMIN.logoUrl || "DyA ❤️").trim();
+            if (esUrlMedia(logoVal) && esVideoMp4(logoVal)) {
+                cont.innerHTML = `<video src="${logoVal}" autoplay muted loop playsinline class="w-full h-full object-cover"></video>`;
+                const vid = cont.querySelector("video");
+                if (vid) {
+                    vid.onerror = () => {
+                        cont.innerHTML = `<span class="text-xs font-extrabold tracking-tight text-white leading-none">DyA</span><span class="text-xs leading-none mt-0.5">❤️</span>`;
+                    };
+                }
+                return;
+            }
+
+            if (esUrlMedia(logoVal)) {
+                cont.innerHTML = `<img src="${logoVal}" alt="" class="w-full h-full object-cover" />`;
+                const img = cont.querySelector("img");
+                if (img) {
+                    img.onerror = () => {
+                        img.onerror = null;
+                        cont.innerHTML = `<span class="text-xs font-extrabold tracking-tight text-white leading-none">DyA</span><span class="text-xs leading-none mt-0.5">❤️</span>`;
+                    };
+                }
+                return;
+            }
+
+            cont.innerHTML = `<span class="text-[11px] font-extrabold tracking-tight text-white text-center leading-tight px-1">${logoVal}</span>`;
+        }
+
+        function prepararFotoAgente() {
+            const cont = document.getElementById("contenedor-agente-media");
+            const etq = document.getElementById("etiqueta-agente-3d");
+            if (etq && BLOQUE_3D_ADMIN.agenteNombre) {
+                etq.textContent = BLOQUE_3D_ADMIN.agenteNombre;
+            }
+            if (!cont) return;
+
+            const mediaAgente = (BLOQUE_3D_ADMIN.agenteMediaUrl || "./agente-dalia.jpg").trim();
+            if (esVideoMp4(mediaAgente)) {
+                cont.innerHTML = `<video src="${mediaAgente}" autoplay muted loop playsinline class="w-full h-full object-cover"></video>`;
+                const vid = cont.querySelector("video");
+                if (vid) {
+                    vid.onerror = () => {
+                        cont.innerHTML = `<img src="${svgRespaldoDyA("DyA ❤️")}" alt="" class="w-full h-full object-cover" />`;
+                    };
+                }
+                return;
+            }
+
+            cont.innerHTML = `<img id="agente-dalia-img" src="${mediaAgente}" alt="" class="w-full h-full object-cover" />`;
+            const img = document.getElementById("agente-dalia-img");
+            if (img) {
+                img.onerror = () => {
+                    img.onerror = null;
+                    img.src = svgRespaldoDyA("DyA ❤️");
+                };
+            }
+        }
+
+        window.filtrarPorBarrio = function (barrio) {
+            barrioActivo = barrio || "Todos";
+
+            document.querySelectorAll(".btn-barrio").forEach(btn => {
+                const activo = btn.dataset.barrio === barrioActivo;
+                btn.className = activo
+                    ? "btn-barrio px-3 py-1 rounded-full font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 shrink-0"
+                    : "btn-barrio px-3 py-1 rounded-full font-semibold bg-slate-900 text-slate-300 border border-white/10 shrink-0";
+            });
+
+            const badge = document.getElementById("badge-barrio-header");
+            const subtitulo = document.getElementById("subtitulo-barrio-header");
+            const tituloDir = document.getElementById("titulo-directorio-barrio");
+            const selectAlta = document.getElementById("barrio-com-zona");
+
+            const etiqueta = barrioActivo === "Todos" ? "TODOS LOS BARRIOS" : barrioActivo.toUpperCase();
+            if (badge) badge.textContent = etiqueta;
+            if (subtitulo) {
+                subtitulo.textContent = barrioActivo === "Todos"
+                    ? "Comercios locales de los barrios de Tezoyuca • WhatsApp 844 146 4515"
+                    : `Comercios locales en ${barrioActivo}, Tezoyuca • WhatsApp 844 146 4515`;
+            }
+            if (tituloDir) {
+                tituloDir.textContent = barrioActivo === "Todos"
+                    ? "Comercios Locales • Todos los Barrios de Tezoyuca"
+                    : `Comercios Locales • ${barrioActivo}`;
+            }
+            if (selectAlta && barrioActivo !== "Todos") {
+                selectAlta.value = barrioActivo;
+            }
+
+            renderizarComerciosBarrios();
+        };
+
+        function renderizarComerciosBarrios() {
+            const grid = document.getElementById("grid-comercios-tezoyuca");
+            const contador = document.getElementById("contador-locales-barrio");
+            if (!grid) return;
+
+            const filtrados = barrioActivo === "Todos"
+                ? COMERCIOS_BARRIOS_TEZOYUCA
+                : COMERCIOS_BARRIOS_TEZOYUCA.filter(item => item.barrio === barrioActivo);
+
+            if (contador) {
+                contador.textContent = `${filtrados.length} comercio(s) mostrado(s)`;
+            }
+
+            grid.innerHTML = filtrados.map(loc => {
+                const mediaHtml = loc.tipo === "video"
+                    ? `<video src="${loc.archivo}" controls playsinline class="w-full h-40 object-cover bg-black"></video>`
+                    : `<img src="${loc.archivo}" alt="" onerror="this.onerror=null;this.src='${svgRespaldoDyA(loc.barrio)}'" class="w-full h-40 object-cover bg-slate-900" />`;
+
+                return `
+                    <article class="rounded-2xl bg-[#0a101f] border border-white/10 overflow-hidden flex flex-col justify-between shadow-lg">
+                        <div>
+                            <div class="relative">
+                                ${mediaHtml}
+                                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/90 text-emerald-300 border border-emerald-400/40">
+                                    ${loc.estado}
+                                </span>
+                            </div>
+                            <div class="p-4 space-y-1.5">
+                                <div class="text-[11px] font-bold text-cyan-300">📍 ${loc.barrio} • ${loc.rubro}</div>
+                                <h3 class="text-sm sm:text-base font-bold text-white">${loc.nombre}</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">${loc.descripcion}</p>
+                                <div class="text-[11px] text-amber-300 font-medium pt-0.5">🕒 ${loc.horario}</div>
+                            </div>
+                        </div>
+                        <div class="px-4 pb-4">
+                            <a href="https://wa.me/528441464515?text=${encodeURIComponent(loc.whatsapp)}" target="_blank" rel="noopener noreferrer"
+                               class="block text-center py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                                📲 Confirmar / Pedir por WhatsApp
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderizarMediaActiva() {
+            const media = document.getElementById("contenedor-media-3d");
+            if (!media) return;
+
+            if (BLOQUE_3D_ADMIN.videoUrl) {
+                if (BLOQUE_3D_ADMIN.videoUrl.includes("youtube.com") || BLOQUE_3D_ADMIN.videoUrl.includes("youtu.be")) {
+                    media.innerHTML = `<iframe src="${BLOQUE_3D_ADMIN.videoUrl}" class="w-full h-full" allowfullscreen></iframe>`;
+                    return;
+                }
+                media.innerHTML = `<video src="${BLOQUE_3D_ADMIN.videoUrl}" controls playsinline class="w-full h-full object-cover bg-black"></video>`;
+                return;
+            }
+
+            const ficha = FICHAS_ZONA_3D[zonaActiva3D] || FICHAS_ZONA_3D.comercios;
+            media.innerHTML = `
+                <div class="w-full h-full p-3.5 bg-gradient-to-br from-slate-900 via-[#0b1528] to-slate-950 flex flex-col justify-between text-left">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">${ficha.badge}</span>
+                        <span class="text-[10px] text-slate-400">${barrioActivo === "Todos" ? "Tezoyuca" : barrioActivo} • DyA ❤️</span>
+                    </div>
+                    <div class="my-1">
+                        <div class="text-sm font-bold text-white leading-snug">${ficha.headline}</div>
+                        <p class="text-[11px] text-slate-300 mt-1 line-clamp-2">${ficha.detail}</p>
+                    </div>
+                    <a href="${ficha.ctaUrl}" target="${ficha.ctaUrl.startsWith('#') ? '_self' : '_blank'}"
+                       class="inline-flex items-center justify-center w-full py-1.5 px-3 rounded-lg text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white transition">
+                        ${ficha.ctaTexto} →
+                    </a>
+                </div>
+            `;
+        }
+
+        function renderizarBloque3D() {
+            renderizarLogoPortal();
+            prepararFotoAgente();
+
+            const banner = document.getElementById("banner-estado-3d");
+            const badge = document.getElementById("badge-modo-3d");
+            const alerta = document.getElementById("texto-alerta-3d");
+            const titulo = document.getElementById("titulo-bloque-3d");
+            const desc = document.getElementById("desc-bloque-3d");
+            const lista = document.getElementById("lista-enlaces-3d");
+
+            alerta.textContent = BLOQUE_3D_ADMIN.alertaTexto;
+            titulo.textContent = BLOQUE_3D_ADMIN.titulo;
+            desc.textContent = BLOQUE_3D_ADMIN.descripcion;
+
+            if (BLOQUE_3D_ADMIN.modo === "emergencia") {
+                banner.className = "px-4 py-3 bg-red-950/90 border-b border-red-500/50 flex flex-wrap items-center justify-between gap-2 transition-colors duration-300";
+                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-red-600 text-white animate-pulse";
+                badge.textContent = "🚨 AVISO URGENTE";
+            } else if (BLOQUE_3D_ADMIN.modo === "aviso") {
+                banner.className = "px-4 py-3 bg-amber-950/85 border-b border-amber-500/40 flex flex-wrap items-center justify-between gap-2 transition-colors duration-300";
+                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-amber-500/20 text-amber-200 border border-amber-400/40";
+                badge.textContent = "📢 AVISO VECINAL";
+            } else {
+                banner.className = "px-4 py-3 bg-cyan-950/60 border-b border-cyan-500/20 flex flex-wrap items-center justify-between gap-2 transition-colors duration-300";
+                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
+                badge.textContent = "Comercios Locales Activos";
+            }
+
+            renderizarMediaActiva();
+
+            lista.innerHTML = BLOQUE_3D_ADMIN.enlaces.map(item => `
+                <a href="${item.url}" target="${item.url.startsWith('#') ? '_self' : '_blank'}"
+                   class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 hover:border-cyan-400/40 transition">
+                    <span class="text-xs font-semibold text-slate-100 truncate">${item.titulo}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 shrink-0">${item.tag} →</span>
+                </a>
+            `).join("");
+        }
+
+        // ESCENA 3D CON THREE.JS
+        const canvas = document.getElementById("canvas-3d-barrios");
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, 16 / 10, 0.1, 100);
+        camera.position.set(-3.0, 2.1, 5.6);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+        const luzPrincipal = new THREE.DirectionalLight(0x38bdf8, 1.8);
+        luzPrincipal.position.set(4, 7, 5);
+        scene.add(luzPrincipal);
+
+        const pisoGrid = new THREE.GridHelper(14, 14, 0x22d3ee, 0x1e293b);
+        pisoGrid.position.y = -1.2;
+        scene.add(pisoGrid);
+
+        const meshComercios = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.85, 1.05, 1.7, 24),
+            new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.45, metalness: 0.15 })
+        );
+        meshComercios.position.set(-3.2, 0, 0);
+        scene.add(meshComercios);
+
+        const meshReparto = new THREE.Mesh(
+            new THREE.OctahedronGeometry(1.05, 0),
+            new THREE.MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.25, metalness: 0.4 })
+        );
+        meshReparto.position.set(0, 0.2, 0);
+        scene.add(meshReparto);
+
+        const meshVecinal = new THREE.Mesh(
+            new THREE.TorusKnotGeometry(0.68, 0.22, 80, 12),
+            new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.3, metalness: 0.35 })
+        );
+        meshVecinal.position.set(3.2, 0, 0);
+        scene.add(meshVecinal);
+
+        const vistasCamara = {
+            comercios: { pos: new THREE.Vector3(-3.0, 2.1, 5.6), look: new THREE.Vector3(-3.2, 0, 0) },
+            reparto: { pos: new THREE.Vector3(0, 2.2, 5.8), look: new THREE.Vector3(0, 0.2, 0) },
+            vecinal: { pos: new THREE.Vector3(3.0, 2.1, 5.6), look: new THREE.Vector3(3.2, 0, 0) }
+        };
+
+        let vistaActual = vistasCamara.comercios;
+        const objetivoLook = new THREE.Vector3().copy(vistaActual.look);
+
+        window.enfocarZona3D = function (clave) {
+            if (!vistasCamara[clave] || !FICHAS_ZONA_3D[clave]) return;
+            zonaActiva3D = clave;
+            vistaActual = vistasCamara[clave];
+            const lbl = document.getElementById("etiqueta-zona-3d");
+            if (lbl) lbl.textContent = FICHAS_ZONA_3D[clave].label;
+            renderizarMediaActiva();
+        };
+
+        function ajustarTamano3D() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            camera.aspect = rect.width / rect.height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(rect.width, rect.height, false);
+        }
+        window.addEventListener("resize", ajustarTamano3D);
+        ajustarTamano3D();
+
+        const reloj = new THREE.Clock();
+        function animar3D() {
+            requestAnimationFrame(animar3D);
+            const t = reloj.getElapsedTime();
+            meshComercios.rotation.y = t * 0.55;
+            meshComercios.position.y = Math.sin(t * 1.8) * 0.08;
+            meshReparto.rotation.y = -t * 0.75;
+            meshReparto.rotation.x = Math.sin(t * 1.2) * 0.25;
+            meshVecinal.rotation.x = t * 0.7;
+            meshVecinal.rotation.y = t * 0.5;
+            camera.position.lerp(vistaActual.pos, 0.05);
+            objetivoLook.lerp(vistaActual.look, 0.06);
+            camera.lookAt(objetivoLook);
+            renderer.render(scene, camera);
+        }
+        animar3D();
+
+        window.copiarEnlacePortal = function () {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert("¡Enlace de Tianguis web tezo-Express copiado!");
+            });
+        };
+
+        window.hablarAgenteDalia = function () {
+            if (!("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const zonaTexto = barrioActivo === "Todos" ? "los barrios de Tezoyuca" : barrioActivo;
+            const baseTexto = (BLOQUE_3D_ADMIN.vozTexto || "").trim();
+            const frase = baseTexto
+                ? `${baseTexto} Barrio activo: ${zonaTexto}.`
+                : `Hola, soy la Agente Dalia de Tianguis web tezo-Express. Aquí ves los comercios locales de ${zonaTexto} para saber si están abiertos y no ir de enbalde.`;
+            const msg = new SpeechSynthesisUtterance(frase);
+            msg.lang = "es-MX";
+            window.speechSynthesis.speak(msg);
+        };
+
+        window.enviarComercioBarrioWhatsApp = function () {
+            const nombre = (document.getElementById("barrio-com-nombre")?.value || "").trim();
+            const barrio = (document.getElementById("barrio-com-zona")?.value || "").trim();
+            const estado = (document.getElementById("barrio-com-estado")?.value || "").trim();
+            const oferta = (document.getElementById("barrio-com-oferta")?.value || "").trim();
+
+            if (!nombre || !oferta) {
+                alert("Escribe el nombre del comercio de barrio y su horario/oferta.");
+                return;
+            }
+
+            const texto = [
+                `Hola Alejandro y Agente Dalia (Comercios de Barrio Tezoyuca • DyA ❤️), quiero sumar este local ($50/mes):`,
+                `• Comercio: ${nombre}`,
+                `• Barrio: ${barrio}`,
+                `• Estatus: ${estado}`,
+                `• Detalle: ${oferta}`
+            ].join("\n");
+
+            window.open(`https://wa.me/528441464515?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
+        };
+
+        window.enviarPedidoTezoyucaWhatsApp = function () {
+            const tipo = (document.getElementById("tezo-pedido-tipo")?.value || "").trim();
+            const detalle = (document.getElementById("tezo-pedido-detalle")?.value || "").trim();
+            if (!detalle) {
+                alert("Escribe el barrio, destino o qué necesitas en Tezoyuca.");
+                return;
+            }
+
+            const texto = [
+                `Hola Alejandro y Agente Dalia (Tezo-Express Barrios de Tezoyuca • DyA ❤️), solicito:`,
+                `• Servicio: ${tipo}`,
+                `• Barrio seleccionado: ${barrioActivo}`,
+                `• Detalle: ${detalle}`
+            ].join("\n");
+
+            window.open(`https://wa.me/528441464515?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
+        };
+
+        window.abrirEditorPrivado3D = function () {
+            const pin = prompt("Ingresa tu PIN de administrador DyA ❤️:");
+            if (pin !== PIN_ADMIN_DYA) {
+                alert("PIN incorrecto.");
+                return;
+            }
+            document.getElementById("in-modo-3d").value = BLOQUE_3D_ADMIN.modo;
+            document.getElementById("in-portal-3d").value = BLOQUE_3D_ADMIN.portalNombre || "TIANGUIS WEB TEZO-EXPRESS";
+            document.getElementById("in-logo-3d").value = BLOQUE_3D_ADMIN.logoUrl || "DyA ❤️";
+            document.getElementById("in-agente-nombre-3d").value = BLOQUE_3D_ADMIN.agenteNombre || "Agente Dalia • DyA ❤️";
+            document.getElementById("in-agente-media-3d").value = BLOQUE_3D_ADMIN.agenteMediaUrl || "./agente-dalia.jpg";
+            document.getElementById("in-voz-3d").value = BLOQUE_3D_ADMIN.vozTexto || "";
+            document.getElementById("in-alerta-3d").value = BLOQUE_3D_ADMIN.alertaTexto;
+            document.getElementById("in-titulo-3d").value = BLOQUE_3D_ADMIN.titulo;
+            document.getElementById("in-desc-3d").value = BLOQUE_3D_ADMIN.descripcion;
+            document.getElementById("in-video-3d").value = BLOQUE_3D_ADMIN.videoUrl;
+            document.getElementById("in-links-3d").value = BLOQUE_3D_ADMIN.enlaces
+                .map(e => `${e.titulo} | ${e.url} | ${e.tag}`)
+                .join("\n");
+            document.getElementById("panel-admin-3d").classList.remove("hidden");
+        };
+
+        function leerFormulario3D() {
+            const lineas = document.getElementById("in-links-3d").value.split("\n").map(l => l.trim()).filter(Boolean);
+            BLOQUE_3D_ADMIN = {
+                modo: document.getElementById("in-modo-3d").value,
+                portalNombre: document.getElementById("in-portal-3d").value.trim() || "TIANGUIS WEB TEZO-EXPRESS",
+                logoUrl: document.getElementById("in-logo-3d").value.trim() || "DyA ❤️",
+                agenteNombre: document.getElementById("in-agente-nombre-3d").value.trim() || "Agente Dalia • DyA ❤️",
+                agenteMediaUrl: document.getElementById("in-agente-media-3d").value.trim() || "./agente-dalia.jpg",
+                vozTexto: document.getElementById("in-voz-3d").value.trim(),
+                alertaTexto: document.getElementById("in-alerta-3d").value.trim(),
+                titulo: document.getElementById("in-titulo-3d").value.trim(),
+                descripcion: document.getElementById("in-desc-3d").value.trim(),
+                videoUrl: document.getElementById("in-video-3d").value.trim(),
+                enlaces: lineas.map(l => {
+                    const [t, u, tag] = l.split("|").map(s => s.trim());
+                    return { titulo: t || "Enlace", url: u || "#", tag: tag || "VER" };
+                })
+            };
+            guardarConfig3D(BLOQUE_3D_ADMIN);
+        }
+
+        window.aplicarCambiosLocales3D = function () {
+            leerFormulario3D();
+            renderizarBloque3D();
+        };
+
+        window.copiarCodigoRaiz3D = function () {
+            leerFormulario3D();
+            renderizarBloque3D();
+            const bloque = `const CONFIG_DEFECTO_3D = ${JSON.stringify(BLOQUE_3D_ADMIN, null, 2)};`;
+            navigator.clipboard.writeText(bloque).then(() => {
+                alert("Bloque raíz copiado.");
+            });
+        };
+
+        window.restablecerConfig3D = function () {
+            localStorage.removeItem(STORAGE_KEY_3D);
+            BLOQUE_3D_ADMIN = structuredClone(CONFIG_DEFECTO_3D);
+            renderizarBloque3D();
+            document.getElementById("panel-admin-3d").classList.add("hidden");
+        };
+
+        renderizarBloque3D();
+        renderizarComerciosBarrios();
+    </script>
+</body>
+</html>
